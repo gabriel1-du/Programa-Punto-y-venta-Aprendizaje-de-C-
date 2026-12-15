@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/pos.dir/src/Menu.cpp.o"
+  "CMakeFiles/pos.dir/src/Menu.cpp.o.d"
   "CMakeFiles/pos.dir/src/Usuario.cpp.o"
   "CMakeFiles/pos.dir/src/Usuario.cpp.o.d"
   "CMakeFiles/pos.dir/src/main.cpp.o"

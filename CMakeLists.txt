@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(pos
     src/main.cpp
     src/Usuario.cpp
+    src/Menu.cpp
 )
 
 target_include_directories(pos PRIVATE include)

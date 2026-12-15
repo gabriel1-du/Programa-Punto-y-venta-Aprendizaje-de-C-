@@ -1,38 +1,49 @@
+#pragma once
+
 #include <string>
-using namespace std;
 
-class Usuario{
+class Usuario {
+private:
+    // Atributos
+    int id;
+    std::string nombre;
+    std::string apellido;
+    std::string contrasenia;
+    bool permisoAdmin;
 
-    private:
-        //atributos
-        int id;
-        std::string nombre;
-        std::string apellido;
+public:
+    // Constructores
+    Usuario(); //contructor vacio
 
-    public:
-        //constructor
-        Usuario();
+    Usuario(
+        int id,
+        const std::string& nombre,
+        const std::string& apellido,
+        const std::string& contrasena,
+        const bool permisoAdmin);
 
-        Usuario(int a , const std::string&b , const std::string&c);
+    // Getters
+    int getId() const { return id; }
+    std::string getNombre() const { return nombre; }
+    std::string getApellido() const { return apellido; }
+    std::string getContrasenia() const {return contrasenia;}
+    bool getPermisoAdmin() const {return permisoAdmin;}
 
-        //getters
-        int getId() {return id;}
-        string getNombre() {return nombre;}
-        string getApellido() {return apellido;}
-
-        //setters
-        void setNombre(string a) {nombre = a;}
-        void setApellido(string b) {apellido = b;}
-        void setId(int c) {id = c;}
-
-        //Metodos estaticos
-        static Usuario crearUsuario(
-            int id,
-            const std::string& nombre,
-            const std::string& apellido
-        );
+    // Setters
+    void setId(int id) { this->id = id; }
+    void setNombre(const std::string& nombre) { this->nombre = nombre; }
+    void setApellido(const std::string& apellido) { this->apellido = apellido; }
+    void setContrasenia(const std::string contrasenia) { this -> contrasenia = contrasenia;}
+    void setPermisoAdmin(const bool permisoAdmin) {this -> permisoAdmin = permisoAdmin;}
 
 
+    // Metodo estatico
+    static Usuario crearUsuario(
+        int id,
+        const std::string& nombre,
+        const std::string& apellido,
+        const std::string& contrasenia,
+        const bool permidoAdmin
+    );
 
-
-};
+};//fin de la clase

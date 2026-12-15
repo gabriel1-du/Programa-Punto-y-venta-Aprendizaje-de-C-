@@ -150,4 +150,5 @@ CMakeFiles/pos.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
+ /home/gabriel/Escritorio/Programa\ C++/src/../include/Menu.h \
  /home/gabriel/Escritorio/Programa\ C++/src/../include/Usuario.h

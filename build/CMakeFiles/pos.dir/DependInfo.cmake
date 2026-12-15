@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/gabriel/Escritorio/Programa C++/src/Menu.cpp" "CMakeFiles/pos.dir/src/Menu.cpp.o" "gcc" "CMakeFiles/pos.dir/src/Menu.cpp.o.d"
   "/home/gabriel/Escritorio/Programa C++/src/Usuario.cpp" "CMakeFiles/pos.dir/src/Usuario.cpp.o" "gcc" "CMakeFiles/pos.dir/src/Usuario.cpp.o.d"
   "/home/gabriel/Escritorio/Programa C++/src/main.cpp" "CMakeFiles/pos.dir/src/main.cpp.o" "gcc" "CMakeFiles/pos.dir/src/main.cpp.o.d"
   )

@@ -1,12 +1,16 @@
 #include <iostream>
 #include <string>
-#include "../include/Usuario.h"
+#include "../include/Menu.h"
 
 int main() {
 
-    //Inicicialziacion de variables
+    //Inicializacion de variables
     std::string texto = "";
     bool ejecutando = true;
+    int indice = 0;
+
+    //Inicializacion de objetos
+    Menu menu;
 
     //arreglo de usuarios
     Usuario usuarioArreglo[5];
@@ -23,37 +27,16 @@ int main() {
 
         //Selección de opcion
         if (texto == "1") {
-            //inicializacion de variables
-            int id = 1;
-            std::string nNombre = "";
-            std::string nApellido = "";
-            //Salidas y entradas de terminal
-            std::cout << "Ingrese el nombre";
-            std::getline(std::cin, nNombre);
-
-            std::cout << "Ingrese el apellido";
-            std::getline(std::cin, nApellido);
-
-            //cracion de un objeto usuario
-            Usuario u;
-
-            //Setteo
-            u.setId(id);
-            u.setNombre(nNombre);
-            u.setApellido(nApellido);
-
-            //impresión de mensaje}
-            std::cout << "Nuevo usuario cread \n";
-            std::cout << "Id : " << u.getId() << "\n";
-            std::cout << "Nombre : " << u.getNombre() << "\n";
-            std::cout << "Apellido : " << u.getApellido() << "\n";
-
-            usuarioArreglo[0] = u;
-            } else if (texto == "2"){
-
-                std::cout << "Saliendo del programa \n";
-                ejecutando = false;
+            if (indice < 5) {
+                menu.opcionCrearUsuario(usuarioArreglo, indice);
+                indice++;
+            } else {
+                std::cout << "No hay espacio para mas usuarios\n";
             }
+        } else if (texto == "2") {
+            std::cout << "Saliendo del programa \n";
+            ejecutando = false;
+        }
     }
     return 0;
 
