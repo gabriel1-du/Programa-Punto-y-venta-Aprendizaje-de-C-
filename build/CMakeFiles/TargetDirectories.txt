@@ -1,0 +1,3 @@
+/home/gabriel/Escritorio/Programa C++/build/CMakeFiles/pos.dir
+/home/gabriel/Escritorio/Programa C++/build/CMakeFiles/edit_cache.dir
+/home/gabriel/Escritorio/Programa C++/build/CMakeFiles/rebuild_cache.dir
