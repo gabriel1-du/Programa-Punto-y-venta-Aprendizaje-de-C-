@@ -1,4 +1,5 @@
-#include "../include/Usuario.h"
+#include "../../include/models/Usuario.h"
+#include <iostream>
 
 // Constructor por defecto: usuario vacío
 Usuario::Usuario()
@@ -27,4 +28,16 @@ Usuario Usuario::crearUsuario(
     return Usuario(id, nombre, apellido, contrasenia, permisoAdmin);
 }
 
-//Metodo para mostrar todos los usuarios
+//Metodo para eliminar un usuario
+void Usuario::eliminarUsuario(std::array<Usuario, 5>& usuarios, const std::string& nombre) {
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        // Se busca el usuario por nombre
+        if (usuarios[i].getNombre() == nombre) {
+            usuarios[i] = Usuario(); // deja el usuario vacío (lo elimina del arreglo)
+            std::cout << "Usuario con nombre : " << nombre << " eliminado exitosamente\n";
+            return;
+        }
+    }
+
+    std::cout << "No se encontro un usuario con nombre : " << nombre << "\n";
+}

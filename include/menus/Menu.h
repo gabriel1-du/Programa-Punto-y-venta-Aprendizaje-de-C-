@@ -1,7 +1,7 @@
 #pragma once
 
 #include <array>
-#include "Usuario.h"
+#include "../models/Usuario.h"
 
 class Menu {
 public:

@@ -1,5 +1,5 @@
 #pragma once
-
+#include <array>
 #include <string>
 
 class Usuario {
@@ -44,6 +44,12 @@ public:
         const std::string& apellido,
         const std::string& contrasenia,
         const bool permidoAdmin
+    );
+
+    static void eliminarUsuario(
+        //const int idUsuario,
+        std::array<Usuario, 5>& usuarios,
+        const std::string& nombre
     );
 
 };//fin de la clase

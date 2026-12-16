@@ -1,7 +1,7 @@
-#include "../include/Menu.h"
 #include <iostream>
 #include <string>
 #include <array>
+#include "../include/menus/MenuUsuarios.h"
 
 
 int main() {
@@ -12,7 +12,7 @@ int main() {
     int indice = 0;
 
     //Inicializacion de objetos
-    Menu menu;
+    MenuUsuarios menuUsuarios;
 
     //arreglo de usuarios
     std::array<Usuario, 5> usuarios{};
@@ -36,25 +36,35 @@ int main() {
                 //menu de seccion de usuarios
                 std::cout << "----Menu seccion usuarios---\n";
                 std::cout << "1.- Crear un usuario\n";
-                std::cout << "2.- Listar Usuarios\n";
-                std::cout << "2.- Volver\n";
+                std::cout << "2.- Listar usuarios\n";
+                std::cout << "3.- Eliminar un usuario\n";
+                std::cout << "4.- Volver\n";
                 std::cout << "Seleccione una opcion: ";
 
                 //entrada por terminal seccion usuarios
                 std::getline(std::cin , texto);
 
-                if (texto == "1") { //comienzo opcion 1
+                if (texto == "1") {
                     if (indice < static_cast<int>(usuarios.size())) {
-                        menu.opcionCrearUsuario(usuarios, indice);
+                        menuUsuarios.opcionCrearUsuario(usuarios, indice);
                         indice++;
                     } else {
                         std::cout << "No hay espacio para mas usuarios\n";
                     }
                 } else if (texto == "2") {
-                    menu.listarUsuarios(usuarios);
+                    menuUsuarios.listarUsuarios(usuarios);
                 } else if (texto == "3") {
-                    enUsuarios = false; // vuelve al menu principal
-                } else {
+                    //entrada y salida de consola
+                    std::cout << "Ingrese el nombre del usuario que desea eliminar :\n";
+                    std::getline(std::cin, texto);
+
+                    menuUsuarios.eliminarUsuario(usuarios,texto);
+
+                } else if (texto == "4"){
+                    //volver al menu principal
+                    enUsuarios = false;
+                }
+                else {
                     std::cout << "Opcion invalida\n";
                 }
             }
