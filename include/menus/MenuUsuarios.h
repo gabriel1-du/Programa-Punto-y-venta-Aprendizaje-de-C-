@@ -5,9 +5,8 @@
 
 class MenuUsuarios {
 public:
-
     void opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indice);
     void listarUsuarios(const std::array<Usuario, 5>& usuarios);
-    void eliminarUsuario(std::array<Usuario, 5>& usuarios, std::string& nombre);
-
+    void eliminarUsuario(std::array<Usuario, 5>& usuarios);
+    void editarNombreApellido(std::array<Usuario, 5>& usuarios);
 };

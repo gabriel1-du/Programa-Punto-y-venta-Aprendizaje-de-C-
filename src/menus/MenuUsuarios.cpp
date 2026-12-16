@@ -81,14 +81,47 @@ void MenuUsuarios::listarUsuarios(const std::array<Usuario, 5>& usuarios) {
 }
 
 
-void MenuUsuarios::eliminarUsuario(
-    //parametros
-    std::array<Usuario, 5>& usuarios,
-    std::string& nombre)
-{
-    //inicialzamos un objeto Usuario para usar el metodo
-    Usuario usuario;
+void MenuUsuarios::eliminarUsuario(std::array<Usuario, 5>& usuarios) {
+    std::string nombre = "";
 
-    return usuario.eliminarUsuario(usuarios, nombre);
+    std::cout << "Ingrese el nombre del usuario que desea eliminar: ";
+    std::getline(std::cin, nombre);
 
-};
+    bool eliminado = Usuario::eliminarUsuario(usuarios, nombre);
+
+    if (eliminado) {
+        std::cout << "Usuario con nombre : " << nombre << " eliminado exitosamente\n";
+    } else {
+        std::cout << "No se encontro un usuario con nombre : " << nombre << "\n";
+    }
+}
+
+void MenuUsuarios::editarNombreApellido(std::array<Usuario, 5>& usuarios) {
+    std::string nombre = "";
+    std::string apellido = "";
+
+    std::cout << "Ingrese el nombre del usuario que desea cambiar: ";
+    std::getline(std::cin, nombre);
+
+    std::cout << "Ingrese el apellido del usuario que desea cambiar: ";
+    std::getline(std::cin, apellido);
+
+    int indice = Usuario::buscarPorNombreApellido(usuarios, nombre, apellido);
+
+    if (indice == -1) {
+        std::cout << "No hay usuario que coincida con los datos introducidos. Operacion cancelada.\n";
+        return;
+    }
+
+    std::string nuevoNombre = "";
+    std::string nuevoApellido = "";
+
+    std::cout << "Ingrese el nuevo nombre para el usuario: ";
+    std::getline(std::cin, nuevoNombre);
+
+    std::cout << "Ingrese el nuevo apellido para el usuario: ";
+    std::getline(std::cin, nuevoApellido);
+
+    Usuario::editarNombreApellido(usuarios, indice, nuevoNombre, nuevoApellido);
+    std::cout << "Modificacion exitosa\n";
+}

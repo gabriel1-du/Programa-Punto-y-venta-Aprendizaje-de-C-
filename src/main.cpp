@@ -38,7 +38,8 @@ int main() {
                 std::cout << "1.- Crear un usuario\n";
                 std::cout << "2.- Listar usuarios\n";
                 std::cout << "3.- Eliminar un usuario\n";
-                std::cout << "4.- Volver\n";
+                std::cout << "4.- Editar nombre y apellido\n";
+                std::cout << "5.- Volver\n";
                 std::cout << "Seleccione una opcion: ";
 
                 //entrada por terminal seccion usuarios
@@ -54,13 +55,10 @@ int main() {
                 } else if (texto == "2") {
                     menuUsuarios.listarUsuarios(usuarios);
                 } else if (texto == "3") {
-                    //entrada y salida de consola
-                    std::cout << "Ingrese el nombre del usuario que desea eliminar :\n";
-                    std::getline(std::cin, texto);
-
-                    menuUsuarios.eliminarUsuario(usuarios,texto);
-
-                } else if (texto == "4"){
+                    menuUsuarios.eliminarUsuario(usuarios);
+                } else if (texto == "4") {
+                    menuUsuarios.editarNombreApellido(usuarios);
+                } else if (texto == "5") {
                     //volver al menu principal
                     enUsuarios = false;
                 }

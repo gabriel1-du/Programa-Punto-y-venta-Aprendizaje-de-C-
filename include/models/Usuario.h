@@ -37,19 +37,32 @@ public:
     void setPermisoAdmin(const bool permisoAdmin) {this -> permisoAdmin = permisoAdmin;}
 
 
-    // Metodo estatico
+    // Metodos estaticos
     static Usuario crearUsuario(
         int id,
         const std::string& nombre,
         const std::string& apellido,
         const std::string& contrasenia,
-        const bool permidoAdmin
+        const bool permisoAdmin
     );
 
-    static void eliminarUsuario(
-        //const int idUsuario,
+    // Recibe datos y aplica la logica (sin entradas/salidas por terminal)
+    static bool eliminarUsuario(
         std::array<Usuario, 5>& usuarios,
         const std::string& nombre
+    );
+
+    static int buscarPorNombreApellido(
+        const std::array<Usuario, 5>& usuarios,
+        const std::string& nombre,
+        const std::string& apellido
+    );
+
+    static void editarNombreApellido(
+        std::array<Usuario, 5>& usuarios,
+        int indice,
+        const std::string& nuevoNombre,
+        const std::string& nuevoApellido
     );
 
 };//fin de la clase

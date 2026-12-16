@@ -1,5 +1,4 @@
 #include "../../include/models/Usuario.h"
-#include <iostream>
 
 // Constructor por defecto: usuario vacío
 Usuario::Usuario()
@@ -28,16 +27,42 @@ Usuario Usuario::crearUsuario(
     return Usuario(id, nombre, apellido, contrasenia, permisoAdmin);
 }
 
-//Metodo para eliminar un usuario
-void Usuario::eliminarUsuario(std::array<Usuario, 5>& usuarios, const std::string& nombre) {
+// Metodo para eliminar un usuario (solo logica, sin I/O)
+bool Usuario::eliminarUsuario(std::array<Usuario, 5>& usuarios, const std::string& nombre) {
     for (size_t i = 0; i < usuarios.size(); i++) {
         // Se busca el usuario por nombre
         if (usuarios[i].getNombre() == nombre) {
             usuarios[i] = Usuario(); // deja el usuario vacío (lo elimina del arreglo)
-            std::cout << "Usuario con nombre : " << nombre << " eliminado exitosamente\n";
-            return;
+            return true;
         }
     }
 
-    std::cout << "No se encontro un usuario con nombre : " << nombre << "\n";
+    return false;
+}
+
+int Usuario::buscarPorNombreApellido(
+    const std::array<Usuario, 5>& usuarios,
+    const std::string& nombre,
+    const std::string& apellido) {
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getNombre() == nombre && usuarios[i].getApellido() == apellido) {
+            return static_cast<int>(i);
+        }
+    }
+
+    return -1;
+}
+
+// Metodo para editar nombre y apellido (solo logica, sin I/O)
+void Usuario::editarNombreApellido(
+    std::array<Usuario, 5>& usuarios,
+    int indice,
+    const std::string& nuevoNombre,
+    const std::string& nuevoApellido) {
+    if (indice < 0 || indice >= static_cast<int>(usuarios.size())) {
+        return;
+    }
+
+    usuarios[indice].setNombre(nuevoNombre);
+    usuarios[indice].setApellido(nuevoApellido);
 }
