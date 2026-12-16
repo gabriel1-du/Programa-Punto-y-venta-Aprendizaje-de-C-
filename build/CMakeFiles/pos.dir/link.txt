@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/pos.dir/src/main.cpp.o CMakeFiles/pos.dir/src/Usuario.cpp.o CMakeFiles/pos.dir/src/Menu.cpp.o -o pos 

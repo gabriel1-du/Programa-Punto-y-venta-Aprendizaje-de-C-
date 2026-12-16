@@ -1,8 +1,13 @@
 #pragma once
 
+#include <array>
 #include "Usuario.h"
 
 class Menu {
 public:
-    void opcionCrearUsuario(Usuario usuarioArreglo[], int indice);
+    //Seccion de usuarios
+    void opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indice);
+
+    //otros metodos
+    void listarUsuarios(const std::array<Usuario, 5>& usuarios);
 };

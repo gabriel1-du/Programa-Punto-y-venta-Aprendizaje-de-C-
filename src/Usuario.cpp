@@ -26,3 +26,5 @@ Usuario Usuario::crearUsuario(
     bool permisoAdmin) {
     return Usuario(id, nombre, apellido, contrasenia, permisoAdmin);
 }
+
+//Metodo para mostrar todos los usuarios

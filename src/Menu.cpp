@@ -1,8 +1,8 @@
-#include "Menu.h"
+#include "../include/Menu.h"
 #include <iostream>
 #include <string>
 
-void Menu::opcionCrearUsuario(Usuario usuarioArreglo[], int indice) {
+void Menu::opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indice) {
     //setteo del indice
     int id = indice + 1;
 
@@ -53,5 +53,31 @@ void Menu::opcionCrearUsuario(Usuario usuarioArreglo[], int indice) {
         std::cout << "Usted no contara con permiso de administrador \n";
     }
 
-    usuarioArreglo[indice] = u;
+    usuarios[indice] = u;
+}
+
+void Menu::listarUsuarios(const std::array<Usuario, 5>& usuarios) {
+    int cantidad = 0;
+
+    // Contar usuarios registrados (los vacíos tienen id = 0)
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getId() != 0) {
+            cantidad++;
+        }
+    }
+
+    if (cantidad == 0) {
+        std::cout << "No hay usuarios registrados.\n";
+        return;
+    }
+
+    std::cout << "---- Lista de usuarios ----\n";
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getId() != 0) {
+            std::cout << "---------------------------\n";
+            std::cout << "ID: " << usuarios[i].getId() << "\n";
+            std::cout << "Nombre: " << usuarios[i].getNombre() << "\n";
+            std::cout << "Apellido: " << usuarios[i].getApellido() << "\n";
+        }
+    }
 }

@@ -1,6 +1,8 @@
+#include "../include/Menu.h"
 #include <iostream>
 #include <string>
-#include "../include/Menu.h"
+#include <array>
+
 
 int main() {
 
@@ -13,13 +15,14 @@ int main() {
     Menu menu;
 
     //arreglo de usuarios
-    Usuario usuarioArreglo[5];
+    std::array<Usuario, 5> usuarios{};
 
     while (ejecutando){
         //Menu
         std::cout << "---- Menu ----\n";
-        std::cout << "1.- Crear Usuario\n";
-        std::cout << "2.- Salir\n";
+        std::cout << "1.- Seccion Usuarios\n";
+        std::cout << "2.- Seccion Productos\n";
+        std::cout << "3.- Salir\n";
         std::cout << "Seleccione una opcion: ";
 
         //Entrada por terminal
@@ -27,15 +30,42 @@ int main() {
 
         //Selección de opcion
         if (texto == "1") {
-            if (indice < 5) {
-                menu.opcionCrearUsuario(usuarioArreglo, indice);
-                indice++;
-            } else {
-                std::cout << "No hay espacio para mas usuarios\n";
+            bool enUsuarios = true;
+
+            while (enUsuarios) {
+                //menu de seccion de usuarios
+                std::cout << "----Menu seccion usuarios---\n";
+                std::cout << "1.- Crear un usuario\n";
+                std::cout << "2.- Listar Usuarios\n";
+                std::cout << "2.- Volver\n";
+                std::cout << "Seleccione una opcion: ";
+
+                //entrada por terminal seccion usuarios
+                std::getline(std::cin , texto);
+
+                if (texto == "1") { //comienzo opcion 1
+                    if (indice < static_cast<int>(usuarios.size())) {
+                        menu.opcionCrearUsuario(usuarios, indice);
+                        indice++;
+                    } else {
+                        std::cout << "No hay espacio para mas usuarios\n";
+                    }
+                } else if (texto == "2") {
+                    menu.listarUsuarios(usuarios);
+                } else if (texto == "3") {
+                    enUsuarios = false; // vuelve al menu principal
+                } else {
+                    std::cout << "Opcion invalida\n";
+                }
             }
-        } else if (texto == "2") {
+
+        } else if (texto == "3") {
             std::cout << "Saliendo del programa \n";
             ejecutando = false;
+        } else if (texto == "2") {
+            std::cout << "Seccion productos (pendiente)\n";
+        } else {
+            std::cout << "Opcion invalida\n";
         }
     }
     return 0;
