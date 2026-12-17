@@ -66,3 +66,30 @@ void Usuario::editarNombreApellido(
     usuarios[indice].setNombre(nuevoNombre);
     usuarios[indice].setApellido(nuevoApellido);
 }
+
+void Usuario::editarContrasenia(
+    std::array<Usuario, 5>& usuarios,
+    int indice,
+    const std::string& contrasenia){
+
+        if (indice < 0 || indice >= static_cast<int>(usuarios.size())) {
+            return;
+        }
+
+        usuarios[indice].setContrasenia(contrasenia);
+
+};
+
+int Usuario::localizadorUsuarios(
+    const std::array<Usuario, 5>& usuarios,
+    const std::string& nombre,
+    const std::string& apellido) {
+
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getNombre() == nombre && usuarios[i].getApellido() == apellido) {
+            return static_cast<int>(i); // retorna la posicion del objeto encontrado
+        }
+    }
+
+    return -1; // no se encontro ningun usuario que coincida
+}

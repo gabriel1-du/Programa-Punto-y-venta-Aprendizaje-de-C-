@@ -39,7 +39,8 @@ int main() {
                 std::cout << "2.- Listar usuarios\n";
                 std::cout << "3.- Eliminar un usuario\n";
                 std::cout << "4.- Editar nombre y apellido\n";
-                std::cout << "5.- Volver\n";
+                std::cout << "5.- Editar contrasenia\n";
+                std::cout << "6.- Volver\n";
                 std::cout << "Seleccione una opcion: ";
 
                 //entrada por terminal seccion usuarios
@@ -58,7 +59,10 @@ int main() {
                     menuUsuarios.eliminarUsuario(usuarios);
                 } else if (texto == "4") {
                     menuUsuarios.editarNombreApellido(usuarios);
-                } else if (texto == "5") {
+                } else if(texto == "5") {
+                    menuUsuarios.editarContrasenia(usuarios);
+
+                } else if (texto == "6") {
                     //volver al menu principal
                     enUsuarios = false;
                 }

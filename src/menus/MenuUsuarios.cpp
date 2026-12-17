@@ -100,10 +100,10 @@ void MenuUsuarios::editarNombreApellido(std::array<Usuario, 5>& usuarios) {
     std::string nombre = "";
     std::string apellido = "";
 
-    std::cout << "Ingrese el nombre del usuario que desea cambiar: ";
+    std::cout << "Ingrese el nombre del usuario que desea cambiar: \n";
     std::getline(std::cin, nombre);
 
-    std::cout << "Ingrese el apellido del usuario que desea cambiar: ";
+    std::cout << "Ingrese el apellido del usuario que desea cambiar: \n";
     std::getline(std::cin, apellido);
 
     int indice = Usuario::buscarPorNombreApellido(usuarios, nombre, apellido);
@@ -124,4 +124,28 @@ void MenuUsuarios::editarNombreApellido(std::array<Usuario, 5>& usuarios) {
 
     Usuario::editarNombreApellido(usuarios, indice, nuevoNombre, nuevoApellido);
     std::cout << "Modificacion exitosa\n";
+}
+
+void MenuUsuarios::editarContrasenia(std::array<Usuario, 5> &usuarios) {
+    std::string nombre = "";
+    std::string apellido = "";
+    std::string nuevaContrasenia = "";
+
+    std::cout << "Ingrese el nombre del usuario: \n";
+    std::getline(std::cin, nombre);
+
+    std::cout << "Ingrese el apellido del usuario: \n";
+    std::getline(std::cin, apellido);
+
+    int indice = Usuario::localizadorUsuarios(usuarios, nombre, apellido);
+
+    if (indice == -1) {
+        std::cout << "No existe un usuario con los datos ingresados. Operacion cancelada.\n";
+    } else {
+        std::cout << "Ingrese la nueva contrasenia: \n";
+        std::getline(std::cin, nuevaContrasenia);
+
+        Usuario::editarContrasenia(usuarios, indice, nuevaContrasenia);
+        std::cout << "La contrasenia a sido cambiada exitosamente\n";
+    }
 }

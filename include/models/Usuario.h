@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <streambuf>
 #include <string>
 
 class Usuario {
@@ -46,7 +47,7 @@ public:
         const bool permisoAdmin
     );
 
-    // Recibe datos y aplica la logica (sin entradas/salidas por terminal)
+
     static bool eliminarUsuario(
         std::array<Usuario, 5>& usuarios,
         const std::string& nombre
@@ -63,6 +64,19 @@ public:
         int indice,
         const std::string& nuevoNombre,
         const std::string& nuevoApellido
+    );
+
+    static void editarContrasenia(
+        std::array<Usuario, 5>& usuarios,
+        int indice,
+        const std::string& contrasenia
+    );
+
+    // Retorna la posicion del usuario en el arreglo, o -1 si no existe
+    static int localizadorUsuarios(
+        const std::array<Usuario, 5>& usuarios,
+        const std::string& nombre,
+        const std::string& apellido
     );
 
 };//fin de la clase
