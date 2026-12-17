@@ -1,4 +1,6 @@
 #include "../../include/models/Usuario.h"
+#include <iostream>
+#include <string>
 
 // Constructor por defecto: usuario vacío
 Usuario::Usuario()
@@ -92,4 +94,31 @@ int Usuario::localizadorUsuarios(
     }
 
     return -1; // no se encontro ningun usuario que coincida
+}
+
+
+bool Usuario::inicarSesion(
+    std::array<Usuario, 5> &usuarios,
+    std::string nombreUsuario,
+    std::string nombreApellido
+    ){
+
+    //inicializacion de variables
+    std::string textoContrasenia = "";
+
+    for (size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getNombre() == nombreUsuario &&
+            usuarios[i].getApellido() == nombreApellido) {
+
+                std::cout << "Usuario encontrado, ingrese la contrasenia : \n";
+                std::getline(std::cin, textoContrasenia);
+
+                if (usuarios[i].getContrasenia() == textoContrasenia){
+
+                    return true; // Coincide: sale del bucle y retorna true
+                }
+        }
+    }
+    // Solo llega aquí si revisó los 5 espacios y ninguno coincidió
+    return false;
 }

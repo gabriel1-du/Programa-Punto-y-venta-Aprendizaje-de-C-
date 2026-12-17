@@ -79,4 +79,11 @@ public:
         const std::string& apellido
     );
 
+    // true en caso de cumplir , false en caso de lo contrario
+    static bool inicarSesion(
+        std::array<Usuario, 5>& usuarios,
+        std::string nombreUsuario,
+        std::string nombreApelido
+    );
+
 };//fin de la clase

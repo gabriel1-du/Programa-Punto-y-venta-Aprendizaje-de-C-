@@ -5,9 +5,13 @@
 
 class Menu {
 public:
-    //Seccion de usuarios
-    void opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indice);
 
     //otros metodos
     void listarUsuarios(const std::array<Usuario, 5>& usuarios);
+
+    bool iniciarSesion(
+    std::array<Usuario, 5> &usuarios,
+    std::string nombreUsuario,
+    std::string apellidoUsuario);
+
 };
