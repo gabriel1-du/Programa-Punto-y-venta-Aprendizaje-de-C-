@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(pos
     src/main.cpp
     src/models/Usuario.cpp
+    src/models/Producto.cpp
     src/menus/Menu.cpp
     src/menus/MenuUsuarios.cpp
 )

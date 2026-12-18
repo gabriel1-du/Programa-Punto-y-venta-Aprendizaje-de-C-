@@ -1,10 +1,15 @@
 #include "../../include/models/Usuario.h"
+#include <cstddef>
 #include <iostream>
 #include <string>
 
 // Constructor por defecto: usuario vacío
 Usuario::Usuario()
-    : id(0), nombre(""), apellido(""), contrasenia(""), permisoAdmin(false) {}
+    : id(0),
+      nombre(""),
+      apellido(""),
+      contrasenia(""),
+      permisoAdmin(false) {}
 
 // Constructor con datos
 Usuario::Usuario(
@@ -19,14 +24,30 @@ Usuario::Usuario(
       contrasenia(contrasena),
       permisoAdmin(permisoAdmin) {}
 
-// Metodo para crear un usuario
+// Metodo para crear un usuario (misma logica que Producto::agregarProducto)
 Usuario Usuario::crearUsuario(
-    int id,
+    std::array<Usuario, 5>& usuarios,
     const std::string& nombre,
     const std::string& apellido,
     const std::string& contrasenia,
     bool permisoAdmin) {
-    return Usuario(id, nombre, apellido, contrasenia, permisoAdmin);
+
+    for (std::size_t i = 0; i < usuarios.size(); i++) {
+        if (usuarios[i].getId() == 0) {
+            Usuario usuarioCreado(
+                static_cast<int>(i) + 1,
+                nombre,
+                apellido,
+                contrasenia,
+                permisoAdmin
+            );
+
+            usuarios[i] = usuarioCreado;
+            return usuarioCreado;
+        }
+    }
+
+    return Usuario();
 }
 
 // Metodo para eliminar un usuario (solo logica, sin I/O)

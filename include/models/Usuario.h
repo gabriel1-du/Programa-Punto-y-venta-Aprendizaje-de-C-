@@ -1,6 +1,6 @@
 #pragma once
+
 #include <array>
-#include <streambuf>
 #include <string>
 
 class Usuario {
@@ -40,11 +40,11 @@ public:
 
     // Metodos estaticos
     static Usuario crearUsuario(
-        int id,
+        std::array<Usuario, 5>& usuarios,
         const std::string& nombre,
         const std::string& apellido,
         const std::string& contrasenia,
-        const bool permisoAdmin
+        bool permisoAdmin
     );
 
 

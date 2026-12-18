@@ -1,41 +1,49 @@
 #include <iostream>
+
 #include <string>
 #include <array>
 #include "../include/menus/MenuUsuarios.h"
 #include "../include/menus/Menu.h"
 
-
 int main() {
 
-    //Inicializacion de variables
-    std::string texto = "";
+    // Inicializacion de variables
     bool ejecutando = true;
-    int indice = 0;
 
-    //Inicializacion de objetos
+    // Convierte la entrada de terminal a int para poder usar switch
+    auto leerOpcion = []() -> int {
+        std::string entrada;
+        std::getline(std::cin, entrada);
+
+        try {
+            return std::stoi(entrada);
+        } catch (...) {
+            return -1;
+        }
+    };
+
+    // Inicializacion de objetos
     MenuUsuarios menuUsuarios;
     Menu menu;
 
-
-    //arreglo de usuarios
+    // Arreglo de usuarios
     std::array<Usuario, 5> usuarios{};
-    //Usuario para iniciar sesion
     usuarios[0] = Usuario(1, "Karin", "Kanzuki", "money", true);
-    indice = 1;
-    //Programa
-    while (ejecutando){
 
-        //Menu login
+    // Programa
+    while (ejecutando) {
+
+        // Menu login
         std::cout << "-----Bienvenido----\n";
         std::cout << "1.- Iniciar Sesion\n";
         std::cout << "2.- Salir\n";
-        std::cout << "Selecciones una opcion \n";
+        std::cout << "Seleccione una opcion: ";
 
-        std::getline(std::cin, texto);
+        int opcionLogin = leerOpcion();
 
-        if (texto == "1") {
-
-            //inicializando variables
+        switch (opcionLogin) {
+        case 1: {
+            // Inicializando variables
             std::string nombreUsuario = "";
             std::string apellidoUsuario = "";
 
@@ -54,22 +62,21 @@ int main() {
                 bool sesionActiva = true;
 
                 while (sesionActiva) {
-                    //Menu
+                    // Menu principal
                     std::cout << "---- Menu ----\n";
                     std::cout << "1.- Seccion Usuarios\n";
                     std::cout << "2.- Seccion Productos\n";
                     std::cout << "3.- Salir\n";
                     std::cout << "Seleccione una opcion: ";
 
-                    //Entrada por terminal
-                    std::getline(std::cin, texto);
+                    int opcionMenu = leerOpcion();
 
-                    //Selección de opcion
-                    if (texto == "1") {
+                    switch (opcionMenu) {
+                    case 1: {
                         bool enUsuarios = true;
 
                         while (enUsuarios) {
-                            //menu de seccion de usuarios
+                            // Menu de seccion de usuarios
                             std::cout << "----Menu seccion usuarios---\n";
                             std::cout << "1.- Crear un usuario\n";
                             std::cout << "2.- Listar usuarios\n";
@@ -79,55 +86,62 @@ int main() {
                             std::cout << "6.- Volver\n";
                             std::cout << "Seleccione una opcion: ";
 
-                            //entrada por terminal seccion usuarios
-                            std::getline(std::cin , texto);
+                            int opcionUsuarios = leerOpcion();
 
-                            if (texto == "1") {
-                                if (indice < static_cast<int>(usuarios.size())) {
-                                    menuUsuarios.opcionCrearUsuario(usuarios, indice);
-                                    indice++;
-                                } else {
-                                    std::cout << "No hay espacio para mas usuarios\n";
-                                }
-                            } else if (texto == "2") {
+                            switch (opcionUsuarios) {
+                            case 1:
+                                menuUsuarios.opcionCrearUsuario(usuarios);
+                                break;
+                            case 2:
                                 menuUsuarios.listarUsuarios(usuarios);
-                            } else if (texto == "3") {
+                                break;
+                            case 3:
                                 menuUsuarios.eliminarUsuario(usuarios);
-                            } else if (texto == "4") {
+                                break;
+                            case 4:
                                 menuUsuarios.editarNombreApellido(usuarios);
-                            } else if(texto == "5") {
+                                break;
+                            case 5:
                                 menuUsuarios.editarContrasenia(usuarios);
-
-                            } else if (texto == "6") {
-                                //volver al menu principal
+                                break;
+                            case 6:
+                                // Volver al menu principal
                                 enUsuarios = false;
-                            }
-                            else {
+                                break;
+                            default:
                                 std::cout << "Opcion invalida\n";
+                                break;
                             }
                         }
-
-                    } else if (texto == "3") {
+                        break;
+                    }
+                    case 2:
+                        std::cout << "Seccion productos (pendiente)\n";
+                        break;
+                    case 3:
                         std::cout << "Saliendo del programa \n";
                         sesionActiva = false;
                         ejecutando = false;
-                    } else if (texto == "2") {
-                        std::cout << "Seccion productos (pendiente)\n";
-                    } else {
+                        break;
+                    default:
                         std::cout << "Opcion invalida\n";
+                        break;
                     }
                 }
             } else {
                 std::cout << "Inicio de sesion fallido. Volviendo al menu inicial...\n";
             }
-
-        } else if (texto == "2") {
+            break;
+        }
+        case 2:
             std::cout << "Saliendo del programa \n";
             ejecutando = false;
-        } else {
+            break;
+        default:
             std::cout << "Opcion invalida\n";
+            break;
         }
     }
-    return 0;
 
+    return 0;
 };

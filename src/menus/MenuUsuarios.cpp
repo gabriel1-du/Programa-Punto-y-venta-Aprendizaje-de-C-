@@ -2,19 +2,14 @@
 #include <iostream>
 #include <string>
 
-void MenuUsuarios::opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indice) {
-    //setteo del indice
-    int id = indice + 1;
-
-    //inicializacion de un usuario vacio
-    Usuario u;
-    //inicializacion de variables de usuario
+void MenuUsuarios::opcionCrearUsuario(std::array<Usuario, 5>& usuarios) {
+    // Inicializacion de variables de usuario
     std::string nombre = "";
     std::string apellido = "";
     std::string contrasenia = "";
     bool admin = false;
 
-    //Salidas y entradas de terminal
+    // Salidas y entradas de terminal
     std::cout << "Ingrese el nombre \n";
     std::getline(std::cin, nombre);
 
@@ -24,34 +19,33 @@ void MenuUsuarios::opcionCrearUsuario(std::array<Usuario, 5>& usuarios, int indi
     std::cout << "Ingrese la contraseña \n";
     std::getline(std::cin, contrasenia);
 
-    //Setteo
-    u.setId(id);
-    u.setNombre(nombre);
-    u.setApellido(apellido);
-    u.setContrasenia(contrasenia);
-    u.setPermisoAdmin(admin);
+    // El modelo crea el usuario, lo guarda en el arreglo y lo devuelve
+    Usuario u = Usuario::crearUsuario(usuarios, nombre, apellido, contrasenia, admin);
 
-    //impresión de mensaje
+    if (u.getId() == 0) {
+        std::cout << "No hay espacio para mas usuarios\n";
+        return;
+    }
+
+    // Impresion de mensaje
     std::cout << "Nuevo usuario creado \n";
     std::cout << "Id : " << u.getId() << "\n";
     std::cout << "Nombre : " << u.getNombre() << "\n";
     std::cout << "Apellido : " << u.getApellido() << "\n";
 
-    //transformacion de contrasenia a *
+    // Transformacion de contrasenia a *
     std::string asteriscos = "";
     for (size_t i = 0; i < u.getContrasenia().length(); i++) {
         asteriscos += "*";
     }
     std::cout << "Contrasenia : " << asteriscos << "\n";
 
-    //aviso de administrador
+    // Aviso de administrador
     if (u.getPermisoAdmin() == true) {
         std::cout << "Usted cuenta con permiso de administrador \n";
     } else {
         std::cout << "Usted no contara con permiso de administrador \n";
     }
-
-    usuarios[indice] = u;
 }
 
 void MenuUsuarios::listarUsuarios(const std::array<Usuario, 5>& usuarios) {
